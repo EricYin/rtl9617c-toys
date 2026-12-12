@@ -1,0 +1,14 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "IPv6 address"
+msgstr "IPv6 地址"
+
+msgid "Upload rate"
+msgstr "上传速度"
+
+msgid "Download rate"
+msgstr "下载速度"
+
+msgid "Total traffic (up / down)"
+msgstr "总流量（上 / 下）"
