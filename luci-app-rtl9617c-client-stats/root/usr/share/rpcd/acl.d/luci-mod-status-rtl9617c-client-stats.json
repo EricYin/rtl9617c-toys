@@ -1,0 +1,10 @@
+{
+	"luci-mod-status-index": {
+		"description": "Grant RTL9617C per-client traffic read access on status overview",
+		"read": {
+			"ubus": {
+				"luci.rtl9617c-client-stats": [ "stats" ]
+			}
+		}
+	}
+}

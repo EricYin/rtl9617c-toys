@@ -1,0 +1,127 @@
+'use strict';
+/* luci.rtl9617c-client-stats —— 进程内 ucode RPC
+ * 读取 /sys/kernel/debug/rtl9617c_te/hostpol 的硬件每主机计数器，
+ * 按累计字节差分计算实时速率（字节/秒）。
+ *
+ * 锁存策略：
+ *   优先单次写 "mib all"（rtl9617c-immortalwrt@2f75670452 起支持，无 printk 阻塞）；
+ *   若内核不支持（写失败/无变化），回退逐条 "mib <idx>"。
+ *
+ * 返回：{ ts, dt, mode, hosts: { mac: { rx, tx, rx_rate, tx_rate } } }
+ *   rx = 上行（主机→路由器）累计字节
+ *   tx = 下行（路由器→主机）累计字节
+ *   rx_rate / tx_rate 单位为字节/秒
+ */
+import { readfile, writefile } from 'fs';
+
+const HOSTPOL = '/sys/kernel/debug/rtl9617c_te/hostpol';
+const TTL_MS = 2500;
+
+let cache = null;
+let cache_at = -100000;
+let prev = null;
+let prev_at = 0;
+let use_mib_all = true;
+
+function now_ms() {
+	const t = clock(true);
+	return t[0] * 1000 + int(t[1] / 1000000);
+}
+
+/* 解析 hostpol 文本：mac -> { idx, rx, tx } */
+function parse(txt) {
+	let out = {};
+	let cur = null, idx = -1;
+
+	for (let line in split(txt, '\n')) {
+		const m = match(line, /^\[ *([0-9]+)\] *([0-9a-fA-F:]{17})/);
+		if (m) {
+			idx = +m[1];
+			cur = lc(m[2]);
+			out[cur] = { idx: idx, rx: 0, tx: 0 };
+			continue;
+		}
+		const r = match(line, /rx=([0-9]+) tx=([0-9]+)/);
+		if (r && cur != null) {
+			out[cur].rx = +r[1];
+			out[cur].tx = +r[2];
+		}
+	}
+	return out;
+}
+
+function latch(all) {
+	if (all) {
+		const n = writefile(HOSTPOL, 'mib all');
+		if (n)
+			return 'mib all';
+		/* 老内核不支持 mib all：本进程内不再尝试 */
+		use_mib_all = false;
+		return latch(false);
+	}
+
+	const raw = readfile(HOSTPOL) || '';
+	let n = 0;
+	for (let line in split(raw, '\n')) {
+		const m = match(line, /^\[ *([0-9]+)\] *[0-9a-fA-F:]{17}/);
+		if (m) {
+			writefile(HOSTPOL, 'mib ' + m[1]);
+			n++;
+		}
+	}
+	return 'mib ' + n + 'x';
+}
+
+function collect() {
+	if (readfile(HOSTPOL) == null)
+		return { ts: int(now_ms() / 1000), dt: 0, mode: 'unavailable', hosts: {} };
+
+	const mode = use_mib_all ? latch(true) : latch(false);
+	const after = parse(readfile(HOSTPOL) || '');
+
+	const now = now_ms();
+	const dt = prev ? (now - prev_at) / 1000 : 0;
+	let hosts = {};
+
+	for (let mac, e in after) {
+		const p = prev ? prev[mac] : null;
+		let rx_rate = 0, tx_rate = 0;
+		if (p && dt > 0) {
+			const d_rx = e.rx >= p.rx ? e.rx - p.rx : e.rx;
+			const d_tx = e.tx >= p.tx ? e.tx - p.tx : e.tx;
+			rx_rate = int(d_rx / dt);
+			tx_rate = int(d_tx / dt);
+		}
+		hosts[mac] = { rx: e.rx, tx: e.tx, rx_rate: rx_rate, tx_rate: tx_rate };
+	}
+
+	prev = after;
+	prev_at = now;
+
+	return { ts: int(now / 1000), dt: int(dt), mode: mode, hosts: hosts };
+}
+
+function stats() {
+	const now = now_ms();
+	if (cache != null && now - cache_at < TTL_MS)
+		return cache;
+
+	cache = collect();
+	cache_at = now;
+	return cache;
+}
+
+function reset() {
+	cache = null;
+	cache_at = -100000;
+	prev = null;
+	prev_at = 0;
+	return { ok: true };
+}
+
+return {
+	'luci.rtl9617c-client-stats': {
+		stats: { args: {}, call: stats },
+		reset: { args: {}, call: reset }
+	}
+};
