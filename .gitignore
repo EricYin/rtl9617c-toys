@@ -1,0 +1,12 @@
+*.o
+*.ko
+*.apk
+*.ipk
+*.lmo
+*.bin
+*.elf
+*.so
+*.a
+*.out
+tmp/
+.DS_Store
