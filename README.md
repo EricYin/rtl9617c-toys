@@ -28,11 +28,12 @@
 
 ## 📦 收录挂件一览
 
-> 本仓库刚启用，欢迎提交 PR 贡献你的 RTL9617C 小挂件！（标准实现范例见 [插件编写指南](docs/PLUGIN_GUIDE.md)）
+> 欢迎提交 PR 贡献你的 RTL9617C 小挂件！`luci-app-rtl9617c-status-temp` 为本仓库的标准示范挂件，更多规范见 [插件编写指南](docs/PLUGIN_GUIDE.md)。
 
 | 软件包名 | 功能简介 | 兼容性 | 状态 |
 | :--- | :--- | :--- | :--- |
-| *(欢迎提交首个社区挂件，如每设备 IPv6 / 实时速率与累计流量 `luci-app-rtl9617c-hoststats`)* | — | OpenWrt & ImmortalWrt | 征集中 |
+| [`luci-app-rtl9617c-status-temp`](luci-app-rtl9617c-status-temp) | **（标准示范挂件）** 在 LuCI「状态 → 总览」插入与 ImmortalWrt 主线对齐的 SoC 实时「温度」行；若 `autocore` / `tempinfo` 已显示温度则自动去重，零 `feeds/luci` 补丁 | OpenWrt & ImmortalWrt | 可用 |
+| *(征集中，如每设备 IPv6 / 实时速率与累计流量 `luci-app-rtl9617c-hoststats`)* | — | OpenWrt & ImmortalWrt | 欢迎 PR |
 
 ---
 

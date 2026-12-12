@@ -29,7 +29,7 @@ luci-app-rtl9617c-<name>/
 
 LuCI 的 `L.require()` 对每个模块只实例化一次并缓存单例；`status/index.js` 对 `render()` 返回 `null` 的 include 容器保持 `display: none`。
 
-因此可以通过独立文件 `41_rtl9617c_<name>.js` 在运行期安全包装 `10_system` 或 `40_dhcp`（参考 [`luci-app-rtl9617c-pon/status-temp/htdocs/.../11_rtl9617c_temp.js`](https://github.com/crysister/luci-app-rtl9617c-pon/blob/main/status-temp/htdocs/luci-static/resources/view/status/include/11_rtl9617c_temp.js)）：
+因此可以通过独立文件 `41_rtl9617c_<name>.js` 在运行期安全包装 `10_system` 或 `40_dhcp`（完整实装示范见本仓库 [`luci-app-rtl9617c-status-temp`](../luci-app-rtl9617c-status-temp)）：
 
 ```js
 // SPDX-License-Identifier: GPL-2.0-or-later

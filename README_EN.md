@@ -28,11 +28,12 @@
 
 ## 📦 Included Toys
 
-> Freshly launched—PRs welcome! See [docs/PLUGIN_GUIDE.md](docs/PLUGIN_GUIDE.md) for the reference architecture.
+> PRs welcome! Use `luci-app-rtl9617c-status-temp` as the live reference template; see [docs/PLUGIN_GUIDE.md](docs/PLUGIN_GUIDE.md) for details.
 
 | Package | Description | Compatibility | Status |
 | :--- | :--- | :--- | :--- |
-| *(PRs welcome—e.g. per-host IPv6 / live rate & traffic widget `luci-app-rtl9617c-hoststats`)* | — | OpenWrt & ImmortalWrt | Open for PRs |
+| [`luci-app-rtl9617c-status-temp`](luci-app-rtl9617c-status-temp) | **(Reference Toy)** Inserts an ImmortalWrt-aligned live SoC `Temperature` row on LuCI Status → Overview; auto-deduplicates when `autocore`/`tempinfo` already shows temperature, zero `feeds/luci` patches | OpenWrt & ImmortalWrt | Ready |
+| *(Open for PRs—e.g. per-host IPv6 / live rate & traffic widget `luci-app-rtl9617c-hoststats`)* | — | OpenWrt & ImmortalWrt | Open for PRs |
 
 ---
 
