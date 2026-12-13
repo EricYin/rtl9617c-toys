@@ -33,7 +33,8 @@
 | 软件包名 | 功能简介 | 兼容性 | 状态 |
 | :--- | :--- | :--- | :--- |
 | [`luci-app-rtl9617c-status-temp`](luci-app-rtl9617c-status-temp) | **（标准示范挂件）** 在 LuCI「状态 → 总览」插入与 ImmortalWrt 主线对齐的 SoC 实时「温度」行；若 `autocore` / `tempinfo` 已显示温度则自动去重，零 `feeds/luci` 补丁 | OpenWrt & ImmortalWrt | 可用 |
-| *(征集中，如每设备 IPv6 / 实时速率与累计流量 `luci-app-rtl9617c-hoststats`)* | — | OpenWrt & ImmortalWrt | 欢迎 PR |
+| [`luci-app-rtl9617c-client-stats`](luci-app-rtl9617c-client-stats) | 在 LuCI「状态 → 总览」DHCP 租约表追加「IPv6 地址 / 上传速度 / 下载速度 / 总流量（上 / 下）」四列；通过进程内 ucode RPC 读取硬件 `hostpol` 计数器（L3 硬件流卸载下依然准确，支持 `mib all` 批量锁存、按字节排序与 IPv6 列隐藏开关），零 `feeds/luci` 补丁（by [@ratulation11233](https://github.com/ratulation11233)） | OpenWrt & ImmortalWrt | 可用 |
+| *(更多小挂件征集中，如状态小卡片、网络 / 系统便捷工具等)* | — | OpenWrt & ImmortalWrt | 欢迎 PR |
 
 ---
 

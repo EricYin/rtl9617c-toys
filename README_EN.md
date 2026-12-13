@@ -33,7 +33,8 @@
 | Package | Description | Compatibility | Status |
 | :--- | :--- | :--- | :--- |
 | [`luci-app-rtl9617c-status-temp`](luci-app-rtl9617c-status-temp) | **(Reference Toy)** Inserts an ImmortalWrt-aligned live SoC `Temperature` row on LuCI Status → Overview; auto-deduplicates when `autocore`/`tempinfo` already shows temperature, zero `feeds/luci` patches | OpenWrt & ImmortalWrt | Ready |
-| *(Open for PRs—e.g. per-host IPv6 / live rate & traffic widget `luci-app-rtl9617c-hoststats`)* | — | OpenWrt & ImmortalWrt | Open for PRs |
+| [`luci-app-rtl9617c-client-stats`](luci-app-rtl9617c-client-stats) | Appends `IPv6 Address`, `Upload Rate`, `Download Rate`, and `Total Traffic (Up / Down)` columns to the LuCI Status → Overview DHCP leases table via an in-process ucode RPC reading hardware `hostpol` counters (accurate under L3 hardware offload; supports `mib all` batch latching, byte-based sorting, and an IPv6 hide toggle), zero `feeds/luci` patches (by [@ratulation11233](https://github.com/ratulation11233)) | OpenWrt & ImmortalWrt | Ready |
+| *(More community toys welcome—status widgets, quick utilities, etc.)* | — | OpenWrt & ImmortalWrt | Open for PRs |
 
 ---
 
