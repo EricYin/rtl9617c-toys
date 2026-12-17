@@ -125,6 +125,18 @@ if [ "${#uc_files[@]}" -gt 0 ]; then
 		fi
 	done
 	echo "ucode files syntax-checked: ${#uc_files[@]} (0 errors)"
+
+	uc_test_count=0
+	while IFS= read -r -d '' t; do
+		rel="${t#"$ROOT"/}"
+		pkg_root="$ROOT/${rel%%/*}"
+		pkg_l_args=("${UCODE_SO_ARGS[@]}" -L "$TMPD/ucode-stubs/*.uc")
+		[ -d "$pkg_root/root/usr/share/ucode" ] && pkg_l_args+=(-L "$pkg_root/root/usr/share/ucode/*.uc")
+		[ -d "$pkg_root/files/usr/share/ucode" ] && pkg_l_args+=(-L "$pkg_root/files/usr/share/ucode/*.uc")
+		"$UCODE_BIN" "${pkg_l_args[@]}" "$t"
+		uc_test_count=$((uc_test_count + 1))
+	done < <(find "$ROOT" -type f -path '*/tests/test_*.uc' ! -path '*/.git/*' -print0 | sort -z)
+	echo "ucode unit test suites run: $uc_test_count (0 errors)"
 else
 	echo "ucode files checked: 0"
 fi

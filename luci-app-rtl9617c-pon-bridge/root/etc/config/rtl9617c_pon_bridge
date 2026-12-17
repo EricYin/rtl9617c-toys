@@ -1,0 +1,6 @@
+config global 'global'
+	option enabled '0'
+	option manage_firewall '1'
+	option ensure_hw_offload '1'
+	option disable_native_wan '1'
+	option allow_lan_lockout '0'

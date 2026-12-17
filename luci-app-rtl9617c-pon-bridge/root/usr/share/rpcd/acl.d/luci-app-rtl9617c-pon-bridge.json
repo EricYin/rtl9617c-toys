@@ -1,0 +1,15 @@
+{
+	"luci-app-rtl9617c-pon-bridge": {
+		"description": "Grant access to RTL9617C PON L2 Bridge configuration and hardware offload diagnostics",
+		"read": {
+			"ubus": {
+				"luci.rtl9617c-pon-bridge": [ "status", "preview" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"luci.rtl9617c-pon-bridge": [ "save_config", "apply", "rollback", "apply_sysfs" ]
+			}
+		}
+	}
+}

@@ -34,6 +34,7 @@
 | :--- | :--- | :--- | :--- |
 | [`luci-app-rtl9617c-status-temp`](luci-app-rtl9617c-status-temp) | **(Reference Toy)** Inserts an ImmortalWrt-aligned live SoC `Temperature` row on LuCI Status → Overview; auto-deduplicates when `autocore`/`tempinfo` already shows temperature, zero `feeds/luci` patches | OpenWrt & ImmortalWrt | Ready |
 | [`luci-app-rtl9617c-client-stats`](luci-app-rtl9617c-client-stats) | Appends `IPv6 Address`, `Upload Rate`, `Download Rate`, and `Total Traffic (Up / Down)` columns to the LuCI Status → Overview DHCP leases table via an in-process ucode RPC reading hardware `hostpol` counters (accurate under L3 hardware offload; supports `mib all` batch latching, byte-based sorting, and an IPv6 hide toggle), zero `feeds/luci` patches (by [@ratulation11233](https://github.com/ratulation11233)) | OpenWrt & ImmortalWrt | Ready |
+| [`luci-app-rtl9617c-pon-bridge`](luci-app-rtl9617c-pon-bridge) | Lightweight standalone **PON L2 Hardware Bridge Assistant** (ideal when `luci-app-rtl9617c-multiwan` is not installed): one-click presets (pure broadband bridge, full transparent pass-through, Internet + IPTV single-line mux), OMCI VLAN discovery, automatic `firewall4` hardware flowtable zone binding (`rtl_fe_port_ready`), IPTV HW multicast (`mcast_hw=1`), LAN lockout protection, snapshot rollback, and live L3FE bridge flow diagnostics | OpenWrt & ImmortalWrt | Ready |
 | *(More community toys welcome—status widgets, quick utilities, etc.)* | — | OpenWrt & ImmortalWrt | Open for PRs |
 
 ---
