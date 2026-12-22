@@ -1,6 +1,6 @@
 include $(TOPDIR)/rules.mk
 
-LUCI_TITLE:=RTL9617C SoC temperature row for LuCI Status Overview
+LUCI_TITLE:=Realtek Taurus (RTL9617C/9615C/9607DM) SoC temperature row for LuCI Status Overview
 LUCI_DESCRIPTION:=Optional LuCI Status Overview enhancement that inserts a \
   Temperature row (aligned with ImmortalWrt mainline) via the \
   luci.rtl9617c-system ubus object when no temperature is already shown by \

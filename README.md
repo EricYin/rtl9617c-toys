@@ -2,7 +2,7 @@
 
 # 🧩 rtl9617c-toys
 
-**Realtek RTL9617C (Taurus) 开源社区小挂件、LuCI 概览增强与轻量扩展插件源（独立可选 Feed）**
+**Realtek Taurus 家族（RTL9617C / RTL9615C / RTL9607DM）开源社区小挂件、LuCI 概览增强与轻量扩展插件源（独立可选 Feed）**
 
 **简体中文** | [English](README_EN.md)
 

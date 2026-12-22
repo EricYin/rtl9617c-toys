@@ -2,7 +2,7 @@
 
 # 🧩 rtl9617c-toys
 
-**Community Add-ons, LuCI Overview Enhancements & Lightweight Extensions for Realtek RTL9617C (Taurus)**
+**Community Add-ons, LuCI Overview Enhancements & Lightweight Extensions for Realtek Taurus (RTL9617C / RTL9615C / RTL9607DM)**
 
 [简体中文](README.md) | **English**
 

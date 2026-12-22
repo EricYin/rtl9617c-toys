@@ -205,7 +205,7 @@ msgstr ""
 msgid "Uplink Device"
 msgstr ""
 
-msgid "Usually pon0 for RTL9617C optical uplink."
+msgid "Usually pon0 for optical uplink."
 msgstr ""
 
 msgid "Uplink VLAN ID"
@@ -466,7 +466,7 @@ msgstr ""
 msgid "Controls automatic firewall4 flowtable enrollment, native WAN conflict handling, and LAN lockout protection."
 msgstr ""
 
-msgid "Real-time L2 bridge entries currently offloaded in RTL9617C L3FE ASIC (auto-refreshes every 5s)."
+msgid "Real-time L2 bridge entries currently offloaded in %s L3FE ASIC (auto-refreshes every 5s)."
 msgstr ""
 
 msgid "Pending Apply"
@@ -538,7 +538,7 @@ msgstr ""
 msgid "Auto-bind bridges to firewall wan zone"
 msgstr ""
 
-msgid "Required on RTL9617C so firewall4 puts pon0 and bridged LAN ports into the hardware flowtable (rtl_fe_port_ready)."
+msgid "Required so firewall4 puts pon0 and bridged LAN ports into the hardware flowtable (rtl_fe_port_ready)."
 msgstr ""
 
 msgid "Auto-enable Firewall HW Flow Offloading"
@@ -592,7 +592,7 @@ msgstr ""
 msgid "PON L2 Hardware Bridge"
 msgstr ""
 
-msgid "Zero-pitfall hardware-accelerated PON to LAN L2 bridge configurator for RTL9617C ONUs."
+msgid "Zero-pitfall hardware-accelerated PON to LAN L2 bridge configurator for %s ONUs."
 msgstr ""
 
 msgid "Bridge Enabled"

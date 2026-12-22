@@ -861,7 +861,7 @@ return view.extend({
 						E('div', { 'class': 'pb-field' }, [
 							E('label', {}, _('Uplink Device')),
 							uplinkInput,
-							E('small', {}, _('Usually pon0 for RTL9617C optical uplink.'))
+							E('small', {}, _('Usually pon0 for optical uplink.'))
 						]),
 						E('div', { 'class': 'pb-field' }, vidFieldChildren),
 						E('div', { 'class': 'pb-field' }, [
@@ -1366,7 +1366,7 @@ return view.extend({
 			E('div', { 'class': 'pb-opt-grid' }, [
 				makeOpt('manage_firewall',
 					_('Auto-bind bridges to firewall wan zone'),
-					_('Required on RTL9617C so firewall4 puts pon0 and bridged LAN ports into the hardware flowtable (rtl_fe_port_ready).')),
+					_('Required so firewall4 puts pon0 and bridged LAN ports into the hardware flowtable (rtl_fe_port_ready).')),
 				makeOpt('ensure_hw_offload',
 					_('Auto-enable Firewall HW Flow Offloading'),
 					_('Automatically ensures flow_offloading=1 and flow_offloading_hw=1 in /etc/config/firewall.')),
@@ -1391,7 +1391,7 @@ return view.extend({
 			E('div', { 'class': 'pb-card-head' }, [
 				E('div', {}, [
 					E('h3', { 'class': 'pb-card-title' }, _('Live L3FE Hardware Bridge Flows')),
-					E('p', { 'class': 'pb-card-desc' }, _('Real-time L2 bridge entries currently offloaded in RTL9617C L3FE ASIC (auto-refreshes every 5s).'))
+					E('p', { 'class': 'pb-card-desc' }, _('Real-time L2 bridge entries currently offloaded in %s L3FE ASIC (auto-refreshes every 5s).').format(d.soc || 'RTL9617C'))
 				]),
 				pill(_('%d bridge flows').format(cnt), cnt > 0 ? 'good' : '')
 			]),
@@ -1502,10 +1502,10 @@ return view.extend({
 		var header = E('div', { 'class': 'pb-header' }, [
 			E('div', { 'class': 'pb-header-top' }, [
 				E('div', { 'class': 'pb-header-title' }, [
-					E('div', { 'class': 'pb-eyebrow' }, 'RTL9617C · PON L2 HARDWARE BRIDGE'),
+					E('div', { 'class': 'pb-eyebrow' }, ((this.data && this.data.soc) || 'RTL9617C') + ' · PON L2 HARDWARE BRIDGE'),
 					E('h2', {}, _('PON L2 Hardware Bridge')),
 					E('p', { 'class': 'pb-subtitle' },
-						_('Zero-pitfall hardware-accelerated PON to LAN L2 bridge configurator for RTL9617C ONUs.'))
+						_('Zero-pitfall hardware-accelerated PON to LAN L2 bridge configurator for %s ONUs.').format((this.data && this.data.soc) || 'RTL9617C'))
 				]),
 				E('div', { 'class': 'pb-header-pin' }, [
 					E('label', { 'class': 'pb-switch-pill' + (g.enabled ? ' is-on' : '') }, [

@@ -17,6 +17,32 @@ function read_trim(path) {
 	return s != null ? trim(s) : null;
 }
 
+let _soc_name_cache = null;
+
+function detect_soc_name() {
+	if (_soc_name_cache != null)
+		return _soc_name_cache;
+	let m = read_trim('/sys/devices/soc0/machine');
+	if (m && m != '' && m != 'unknown') {
+		_soc_name_cache = m;
+		return _soc_name_cache;
+	}
+	let compat = readfile('/proc/device-tree/compatible') || '';
+	if (index(compat, 'rtl9615c') >= 0)
+		_soc_name_cache = 'RTL9615C';
+	else if (index(compat, 'rtl9607dm') >= 0)
+		_soc_name_cache = 'RTL9607DM';
+	else if (index(compat, 'rtl9607ds') >= 0)
+		_soc_name_cache = 'RTL9607DS';
+	else if (index(compat, 'rtl9607dq') >= 0)
+		_soc_name_cache = 'RTL9607DQ';
+	else if (index(compat, 'rtl9619') >= 0)
+		_soc_name_cache = 'RTL9619';
+	else
+		_soc_name_cache = 'RTL9617C';
+	return _soc_name_cache;
+}
+
 function run_capture(cmd) {
 	let p = popen(cmd, 'r');
 	if (!p)
@@ -540,6 +566,7 @@ function rpc_status() {
 
 	return {
 		ok: true,
+		soc: detect_soc_name(),
 		config: cfg,
 		validation: {
 			ok: compiled.ok,

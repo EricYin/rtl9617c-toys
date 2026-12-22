@@ -213,8 +213,8 @@ msgstr "仅用于界面展示的备注名称。"
 msgid "Uplink Device"
 msgstr "上联设备"
 
-msgid "Usually pon0 for RTL9617C optical uplink."
-msgstr "RTL9617C 光口上联通常保持 pon0。"
+msgid "Usually pon0 for optical uplink."
+msgstr "光口上联通常保持 pon0。"
 
 msgid "Uplink VLAN ID"
 msgstr "上联 VLAN ID"
@@ -474,8 +474,8 @@ msgstr "每条规则自动编译 vlan_filtering=0 硬件网桥、proto=none 接�
 msgid "Controls automatic firewall4 flowtable enrollment, native WAN conflict handling, and LAN lockout protection."
 msgstr "控制 firewall4 硬件流表自动绑定、冲突原生 WAN 自动停用以及管理口防失联保护。"
 
-msgid "Real-time L2 bridge entries currently offloaded in RTL9617C L3FE ASIC (auto-refreshes every 5s)."
-msgstr "实时展示当前已卸载至 RTL9617C L3FE 硬件流表的二层桥接流（每 5 秒自动刷新）。"
+msgid "Real-time L2 bridge entries currently offloaded in %s L3FE ASIC (auto-refreshes every 5s)."
+msgstr "实时展示当前已卸载至 %s L3FE 硬件流表的二层桥接流（每 5 秒自动刷新）。"
 
 msgid "Pending Apply"
 msgstr "待应用"
@@ -546,8 +546,8 @@ msgstr "硬件卸载与防失联安全选项"
 msgid "Auto-bind bridges to firewall wan zone"
 msgstr "自动将桥接接口绑定到防火墙 wan 区域"
 
-msgid "Required on RTL9617C so firewall4 puts pon0 and bridged LAN ports into the hardware flowtable (rtl_fe_port_ready)."
-msgstr "RTL9617C 必需项：使 firewall4 将 pon0 与桥接 LAN 口写入硬件流表（满足驱动 rtl_fe_port_ready 门控）。"
+msgid "Required so firewall4 puts pon0 and bridged LAN ports into the hardware flowtable (rtl_fe_port_ready)."
+msgstr "必需项：使 firewall4 将 pon0 与桥接 LAN 口写入硬件流表（满足驱动 rtl_fe_port_ready 门控）。"
 
 msgid "Auto-enable Firewall HW Flow Offloading"
 msgstr "自动开启防火墙硬件流卸载"
@@ -600,8 +600,8 @@ msgstr "启用 PON 硬件桥接并应用规则后，可在此实时查看 L3FE �
 msgid "PON L2 Hardware Bridge"
 msgstr "PON 硬件桥接助手"
 
-msgid "Zero-pitfall hardware-accelerated PON to LAN L2 bridge configurator for RTL9617C ONUs."
-msgstr "专为 RTL9617C 光猫设计的轻量 PON-LAN 硬件桥接配置助手（自动配置硬件流表、防失联保护、支持单线复用与一键恢复）。"
+msgid "Zero-pitfall hardware-accelerated PON to LAN L2 bridge configurator for %s ONUs."
+msgstr "专为 %s 光猫设计的轻量 PON-LAN 硬件桥接配置助手（自动配置硬件流表、防失联保护、支持单线复用与一键恢复）。"
 
 msgid "Bridge Enabled"
 msgstr "桥接已启用"

@@ -1,6 +1,6 @@
 include $(TOPDIR)/rules.mk
 
-LUCI_TITLE:=RTL9617C per-client IPv6 / rate / traffic columns for DHCP leases
+LUCI_TITLE:=Realtek Taurus (RTL9617C/9615C/9607DM) per-client IPv6 / rate / traffic columns for DHCP leases
 LUCI_DESCRIPTION:=Optional LuCI Status Overview enhancement that appends \
   IPv6 address, upload rate, download rate and total traffic columns to the \
   DHCP lease table. Data comes from the hardware host-police counters \
