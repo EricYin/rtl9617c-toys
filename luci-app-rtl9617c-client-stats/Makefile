@@ -7,7 +7,7 @@ LUCI_DESCRIPTION:=Optional LuCI Status Overview enhancement that appends \
   (/sys/kernel/debug/rtl9617c_te/hostpol) through an in-process ucode RPC, \
   so it stays accurate while L3 hardware offload is active. \
   Zero feeds/luci patching; wraps view.status.include.40_dhcp at runtime.
-LUCI_DEPENDS:=@TARGET_rtl9617c +luci-mod-status +rpcd-mod-ucode +ucode-mod-fs
+LUCI_DEPENDS:=@(TARGET_taurus||TARGET_rtl9617c) +luci-mod-status +rpcd-mod-ucode +ucode-mod-fs
 LUCI_PKGARCH:=all
 PKG_VERSION:=1.0.0
 PKG_RELEASE:=2

@@ -8,7 +8,7 @@ LUCI_DESCRIPTION:=Lightweight, standalone LuCI plugin for configuring \
   hardware flowtable zone bindings (required by rtl_fe_port_ready), \
   IPTV hardware multicast (mcast_hw=1), LAN lockout protection, snapshot \
   rollback, and live L3FE bridge flow diagnostics.
-LUCI_DEPENDS:=@TARGET_rtl9617c +luci-base +rpcd-mod-ucode \
+LUCI_DEPENDS:=@(TARGET_taurus||TARGET_rtl9617c) +luci-base +rpcd-mod-ucode \
   +ucode-mod-fs +ucode-mod-uci +ucode-mod-ubus
 LUCI_PKGARCH:=all
 PKG_VERSION:=1.0.0

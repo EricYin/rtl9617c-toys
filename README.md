@@ -63,7 +63,7 @@ src-git rtl9617c_toys https://github.com/crysister/rtl9617c-toys.git;main
 为了让小挂件在 OpenWrt 与 ImmortalWrt 双平台长期免维护、且不互相踩踏，提交 PR 请遵循以下 4 条规范（详见 [docs/PLUGIN_GUIDE.md](docs/PLUGIN_GUIDE.md)）：
 
 1. **一挂件一目录、独立可插拔**：
-   - 每个挂件放在独立一级目录下、自带完整 `Makefile`，RTL9617C 专用包声明 `@TARGET_rtl9617c`，默认不勾选；
+   - 每个挂件放在独立一级目录下、自带完整 `Makefile`，Realtek Taurus 专用包声明 `@(TARGET_taurus||TARGET_rtl9617c)`，默认不勾选；
    - 提供 `postinst` / `postrm` 清理 `/tmp/luci-modulecache/`、`/tmp/luci-indexcache.*` 并重载 `rpcd`，确保运行期 `apk` / `opkg` 装卸即刻生效与还原。
 2. **零文件冲突、零 `feeds/luci` 补丁**：
    - **禁止**覆盖或 patch 上游文件（如 `10_system.js`、`40_dhcp.js`、`luci-mod-status-index.json`、`/etc/config/{network,firewall,dhcp,omcproxy}` — CI 会自动拦截）；

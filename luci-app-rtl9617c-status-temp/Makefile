@@ -5,7 +5,7 @@ LUCI_DESCRIPTION:=Optional LuCI Status Overview enhancement that inserts a \
   Temperature row (aligned with ImmortalWrt mainline) via the \
   luci.rtl9617c-system ubus object when no temperature is already shown by \
   autocore/tempinfo. Zero feeds/luci patching; works on OpenWrt and ImmortalWrt.
-LUCI_DEPENDS:=@TARGET_rtl9617c +luci-mod-status +luci-app-rtl9617c-pon
+LUCI_DEPENDS:=@(TARGET_taurus||TARGET_rtl9617c) +luci-mod-status +luci-app-rtl9617c-pon
 LUCI_PKGARCH:=all
 PKG_VERSION:=1.0.0
 PKG_RELEASE:=1

@@ -62,7 +62,7 @@ Select desired packages under `LuCI → 3. Applications` in `make menuconfig` (a
 
 See [docs/PLUGIN_GUIDE.md](docs/PLUGIN_GUIDE.md) for templates. Every PR should follow 4 simple rules:
 
-1. **One directory per toy, self-contained & opt-in**: Own `Makefile`, `@TARGET_rtl9617c` where hardware-specific, unselected by default, with `postinst`/`postrm` clearing LuCI caches and reloading `rpcd`.
+1. **One directory per toy, self-contained & opt-in**: Own `Makefile`, `@(TARGET_taurus||TARGET_rtl9617c)` where hardware-specific, unselected by default, with `postinst`/`postrm` clearing LuCI caches and reloading `rpcd`.
 2. **Zero file conflicts & zero `feeds/luci` patches**: Never overwrite or patch upstream files (`10_system.js`, `40_dhcp.js`, `luci-mod-status-index.json`, `/etc/config/{network,firewall,dhcp,omcproxy}` — enforced by CI). Wrap existing Status Overview includes via `L.require('view.status.include.<name>')` and add permissions via a standalone `/usr/share/rpcd/acl.d/*.json` drop-in.
 3. **Low overhead & peaceful resource sharing**: Prefer in-process `rpcd` ucode plugins over forking shell CGI scripts. When reading `/sys/kernel/debug/rtl9617c_te/hostpol` (32-slot limit), prefer single-write `mib all`, compute rates from monotonic `rx`/`tx` deltas rather than `last_delta`, and respect `luci-app-rtl9617c-qos-v2` slot ownership.
 4. **Clean lightweight CI**: Run `./scripts/run-ci-checks.sh` locally before opening a PR.
